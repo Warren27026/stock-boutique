@@ -1,0 +1,10 @@
+{
+  "name": "Réserve — Gestion de stock",
+  "short_name": "Réserve",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#C8431E",
+  "lang": "fr",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

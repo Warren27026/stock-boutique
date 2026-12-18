@@ -371,7 +371,7 @@ function ArticleForm({ article, template, onDone }: { article: Article | null; t
         </Field>
       </div>
 
-      <div className="sticky bottom-0 flex items-center gap-3 border-t border-border bg-surface px-5 pt-3 pb-[calc(5rem+env(safe-area-inset-bottom))]">
+      <div className="sticky bottom-0 flex items-center gap-3 border-t border-border bg-surface px-5 pt-3 pb-3 md:pb-[calc(5rem+env(safe-area-inset-bottom))]">
         <span className="hidden flex-1 items-center gap-1 text-xs text-subtle-foreground md:flex">
           <Kbd>Ctrl</Kbd>
           <Kbd>↵</Kbd>

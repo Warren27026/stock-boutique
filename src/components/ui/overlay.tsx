@@ -135,7 +135,7 @@ export function Overlay({
           <div
             className={cn(
               "pointer-events-none absolute inset-0 flex",
-              mobile && "items-end",
+              mobile && "items-end pb-[calc(5rem+env(safe-area-inset-bottom))]",
               asDrawer && "justify-end",
               asDialog && "items-center justify-center p-6",
             )}
@@ -157,8 +157,8 @@ export function Overlay({
                 "pointer-events-auto flex flex-col bg-surface outline-none",
                 mobile &&
                   cn(
-                    "w-full rounded-t-2xl border-t border-border",
-                    fullHeightMobile ? "h-[94dvh]" : "max-h-[90dvh]",
+                    "w-full max-h-[calc(100dvh-5rem-env(safe-area-inset-bottom))] rounded-t-2xl border-t border-border",
+                    fullHeightMobile ? "h-[94dvh]" : "h-auto",
                   ),
                 asDrawer && "h-full w-full max-w-[480px] border-l border-border",
                 asDialog &&

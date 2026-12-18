@@ -10,7 +10,7 @@ export function BottomTabBar() {
   const [first, second, third, fourth] = NAV_ITEMS as [NavItem, NavItem, NavItem, NavItem];
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 pb-safe backdrop-blur-xl md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 pb-[calc(5rem+env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden">
       <div className="mx-auto grid h-16 max-w-md grid-cols-5 items-center px-2">
         <Tab item={first} />
         <Tab item={second} />

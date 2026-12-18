@@ -27,7 +27,7 @@ export function Field({
         {hint && <span className="text-xs text-subtle-foreground">{hint}</span>}
       </div>
       {children}
-      {error && <p className="text-xs text-defaut">{error}</p>}
+      {error && <p role="alert" className="text-xs text-defaut">{error}</p>}
     </div>
   );
 }

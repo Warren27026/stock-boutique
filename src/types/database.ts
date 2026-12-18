@@ -1,5 +1,6 @@
 /** Nom d'une catégorie (table categories, modifiable par l'équipe). */
 export type CategorieArticle = string;
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type CouleurCategorie = "bleu" | "framboise" | "ocre" | "sauge" | "terre" | "prune" | "ardoise" | "olive";
 export type TypeTaille = "vetement" | "chaussure" | "unique" | "libre";
@@ -32,6 +33,9 @@ export type ArticleRow = {
   created_at: string;
   sold_at: string | null;
   reserved_at: string | null;
+  reservation_nom: string | null;
+  reservation_telephone: string | null;
+  reservation_echeance: string | null;
 }
 
 export type ArticleInsert = {
@@ -51,6 +55,9 @@ export type ArticleInsert = {
   created_at?: string;
   sold_at?: string | null;
   reserved_at?: string | null;
+  reservation_nom?: string | null;
+  reservation_telephone?: string | null;
+  reservation_echeance?: string | null;
 }
 
 export type ArticleUpdate = Partial<ArticleInsert>;
@@ -74,6 +81,12 @@ export type ProfilRow = {
 export type Database = {
   public: {
     Tables: {
+      journal_articles: {
+        Row: { id: number; article_id: string; article_nom: string; action: string; acteur_id: string | null; acteur: string | null; avant: Json; apres: Json; created_at: string };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       articles: {
         Row: ArticleRow;
         Insert: ArticleInsert;
@@ -103,6 +116,7 @@ export type Database = {
     Functions: {
       est_membre: { Args: Record<string, never>; Returns: boolean };
       est_gerant: { Args: Record<string, never>; Returns: boolean };
+      restaurer_sauvegarde: { Args: { p_categories: Json; p_articles: Json; p_remplacer?: boolean }; Returns: number };
       vendre_article: {
         Args: { p_article_id: string; p_prix_unitaire: number; p_quantite?: number };
         Returns: ArticleRow;

@@ -68,7 +68,7 @@ export function DashboardPage() {
     () =>
       articles
         .filter((a) => a.statut === "Réservé")
-        .sort((a, b) => (a.reserved_at ?? a.created_at).localeCompare(b.reserved_at ?? b.created_at)),
+        .sort((a, b) => (a.reservation_echeance ?? "9999-12-31").localeCompare(b.reservation_echeance ?? "9999-12-31") || (a.reserved_at ?? a.created_at).localeCompare(b.reserved_at ?? b.created_at)),
     [articles],
   );
   const recent = useMemo(

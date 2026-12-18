@@ -71,8 +71,17 @@ function Detail({ article, onClose }: { article: Article; onClose: () => void })
             <Item label="Total encaissé" value={formatMoney((article.prix_vendu_reel ?? 0) * article.quantite)} num />
           )}
           <Item label="Ajouté le" value={formatDate(article.created_at, true)} />
+          {article.statut === "Réservé" && <>
+            <Item label="Client" value={article.reservation_nom} />
+            <Item label="Téléphone" value={article.reservation_telephone} />
+            <Item label="Date limite" value={article.reservation_echeance ? formatDate(`${article.reservation_echeance}T12:00:00`) : null} />
+          </>}
           {sold && <Item label="Vendu le" value={formatDate(article.sold_at, true)} />}
         </dl>
+
+        {article.statut === "Réservé" && !article.reservation_nom && !article.reservation_telephone && !article.reservation_echeance && (
+          <p className="mt-3 text-xs text-muted-foreground">Touchez « Modifier » pour ajouter les coordonnées du client et une date limite.</p>
+        )}
 
         <div className="mt-4 grid grid-cols-2 gap-2.5">
           <Button

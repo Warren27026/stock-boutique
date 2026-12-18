@@ -46,6 +46,9 @@ function initialValues(article: Article | null, defaultCategory: string): Articl
       quantite: "1",
       statut: "En stock",
       notes: "",
+      reservation_nom: "",
+      reservation_telephone: "",
+      reservation_echeance: "",
       photo: null,
       photo_url: null,
     };
@@ -61,6 +64,9 @@ function initialValues(article: Article | null, defaultCategory: string): Articl
     quantite: String(article.quantite),
     statut: article.statut,
     notes: article.notes ?? "",
+    reservation_nom: article.reservation_nom ?? "",
+    reservation_telephone: article.reservation_telephone ?? "",
+    reservation_echeance: article.reservation_echeance ?? "",
     photo: null,
     photo_url: article.photo_url,
   };
@@ -96,7 +102,7 @@ function ArticleForm({ article, template, onDone }: { article: Article | null; t
   const [values, setValues] = useState<ArticleFormValues>(() => {
     if (template) {
       // copie d'un article existant : même photo et mêmes infos, en stock, quantité 1
-      return { ...initialValues(template, ""), statut: "En stock", quantite: "1", taille: "" };
+      return { ...initialValues(template, ""), statut: "En stock", quantite: "1", taille: "", reservation_nom: "", reservation_telephone: "", reservation_echeance: "" };
     }
     return initialValues(article, cat.categories[0]?.nom ?? "");
   });
@@ -130,6 +136,14 @@ function ArticleForm({ article, template, onDone }: { article: Article | null; t
     const q = Number(values.quantite);
     if (!Number.isInteger(q) || q < 1) next.quantite = "Au moins 1.";
     setErrors(next);
+    const first = ["nom", "categorie", "prix_affiche", "prix_achat", "quantite"].find((key) => next[key as keyof ArticleFormValues]);
+    if (first) {
+      window.setTimeout(() => {
+        const element = document.getElementById(`article-${first}`);
+        element?.scrollIntoView({ behavior: "smooth", block: "center" });
+        element?.focus({ preventScroll: true });
+      }, 0);
+    }
     return Object.keys(next).length === 0;
   };
 
@@ -167,15 +181,18 @@ function ArticleForm({ article, template, onDone }: { article: Article | null; t
   return (
     <form onSubmit={submit} className="flex min-h-full flex-col" noValidate>
       <div className="flex-1 space-y-5 px-5 pb-6">
+        <p className="text-xs text-muted-foreground">Les champs marqués d’un * sont obligatoires.</p>
         <PhotoInput
           file={values.photo}
           url={values.photo_url}
           onChange={({ file, url }) => setValues((v) => ({ ...v, photo: file, photo_url: url }))}
         />
 
-        <Field label="Nom" htmlFor="nom" error={errors.nom}>
+        <Field label="Nom *" htmlFor="article-nom" error={errors.nom}>
           <Input
-            id="nom"
+            id="article-nom"
+            required
+            aria-invalid={!!errors.nom}
             data-autofocus={isDesktop ? "" : undefined}
             placeholder="Veste en jean oversize"
             value={values.nom}
@@ -185,8 +202,8 @@ function ArticleForm({ article, template, onDone }: { article: Article | null; t
           />
         </Field>
 
-        <Field label="Catégorie" error={errors.categorie}>
-          <div className="-mx-5 flex gap-2 overflow-x-auto px-5 scrollbar-none md:mx-0 md:flex-wrap md:px-0">
+        <Field label="Catégorie *" error={errors.categorie}>
+          <div id="article-categorie" tabIndex={-1} className="-mx-5 flex gap-2 overflow-x-auto px-5 scrollbar-none md:mx-0 md:flex-wrap md:px-0">
             {cat.categories.map((c) => (
               <Chip
                 key={c.id}
@@ -284,9 +301,11 @@ function ArticleForm({ article, template, onDone }: { article: Article | null; t
         </Field>
 
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Prix affiché" htmlFor="prix_affiche" error={errors.prix_affiche}>
+          <Field label="Prix affiché *" htmlFor="article-prix_affiche" error={errors.prix_affiche}>
             <Input
-              id="prix_affiche"
+              id="article-prix_affiche"
+              required
+              aria-invalid={!!errors.prix_affiche}
               inputMode="decimal"
               placeholder="0"
               value={values.prix_affiche}
@@ -295,9 +314,10 @@ function ArticleForm({ article, template, onDone }: { article: Article | null; t
               trailing={<span className="pr-1 text-xs text-subtle-foreground">{CURRENCY_SYMBOL}</span>}
             />
           </Field>
-          <Field label="Prix d'achat" htmlFor="prix_achat" hint="optionnel" error={errors.prix_achat}>
+          <Field label="Prix d'achat" htmlFor="article-prix_achat" hint="optionnel" error={errors.prix_achat}>
             <Input
-              id="prix_achat"
+              id="article-prix_achat"
+              aria-invalid={!!errors.prix_achat}
               inputMode="decimal"
               placeholder="0"
               value={values.prix_achat}
@@ -320,7 +340,7 @@ function ArticleForm({ article, template, onDone }: { article: Article | null; t
         )}
 
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Quantité" error={errors.quantite}>
+          <Field label="Quantité *" htmlFor="article-quantite" error={errors.quantite}>
             <div className="flex h-11 items-center rounded-lg border border-border bg-surface md:h-10">
               <button
                 type="button"
@@ -331,6 +351,9 @@ function ArticleForm({ article, template, onDone }: { article: Article | null; t
                 <Minus className="size-4" />
               </button>
               <input
+                id="article-quantite"
+                required
+                aria-invalid={!!errors.quantite}
                 inputMode="numeric"
                 aria-label="Quantité"
                 value={values.quantite}
@@ -361,6 +384,21 @@ function ArticleForm({ article, template, onDone }: { article: Article | null; t
             </Select>
           </Field>
         </div>
+
+        {values.statut === "Réservé" && (
+          <div className="space-y-3 rounded-xl border border-border p-4">
+            <p className="text-sm font-semibold">Informations de réservation</p>
+            <Field label="Nom du client" htmlFor="reservation-nom">
+              <Input id="reservation-nom" value={values.reservation_nom} onChange={(e) => set("reservation_nom", e.target.value)} />
+            </Field>
+            <Field label="Téléphone" htmlFor="reservation-telephone">
+              <Input id="reservation-telephone" type="tel" value={values.reservation_telephone} onChange={(e) => set("reservation_telephone", e.target.value)} />
+            </Field>
+            <Field label="Date limite" htmlFor="reservation-echeance">
+              <Input id="reservation-echeance" type="date" value={values.reservation_echeance} onChange={(e) => set("reservation_echeance", e.target.value)} />
+            </Field>
+          </div>
+        )}
 
         <Field label="Notes" hint="matière, état, emplacement">
           <Textarea

@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, Crown, LayoutList, LogOut, Moon, Pencil, Plus, RefreshCw, Sun, Trash2, UserMinus, Users } from "lucide-react";
 import { useMemo, useState } from "react";
 import { CategoryEditor } from "@/components/articles/CategoryEditor";
+import { DataProtection } from "@/components/dashboard/DataProtection";
 import { CategoryIcon } from "@/components/articles/ArticleImage";
 import { useCategories } from "@/context/CategoriesContext";
 import { TYPE_TAILLE_LABEL, tint } from "@/lib/categories";
@@ -95,6 +96,8 @@ export function SettingsPage() {
             Synchronisées en temps réel
           </span>
         </Section>
+
+        {isManager && <DataProtection />}
 
         <div className="hidden rounded-xl border border-border bg-surface p-5 md:block">
           <h2 className="text-sm font-semibold">Raccourcis clavier</h2>

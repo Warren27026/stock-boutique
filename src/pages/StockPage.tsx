@@ -1,5 +1,6 @@
-import { useRef } from "react";
-import { PackageOpen, Plus } from "lucide-react";
+import { useRef, useState } from "react";
+import { ClipboardCheck, PackageOpen, Plus } from "lucide-react";
+import { InventorySheet } from "@/components/articles/InventorySheet";
 import { ArticleCollection } from "@/components/articles/ArticleCollection";
 import { DEFAULT_FILTERS, FiltersBar } from "@/components/articles/FiltersBar";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -21,6 +22,7 @@ export function StockPage() {
   const [filters, setFilters] = useLocalStorage<ArticleFilters>("stock-filters", DEFAULT_FILTERS);
   const [view, setView] = useLocalStorage<ViewMode>("stock-view", "grid");
   const searchRef = useRef<HTMLInputElement>(null);
+  const [inventoryOpen, setInventoryOpen] = useState(false);
   const results = useFilteredArticles(articles, filters);
 
   useHotkeys({
@@ -35,6 +37,7 @@ export function StockPage() {
         title="Stock"
         actions={
           <>
+            <Button variant="secondary" onClick={() => setInventoryOpen(true)}><ClipboardCheck /> Inventaire</Button>
             <ExportMenu articles={articles} compact />
             <Button onClick={() => openCreate()} variant="accent" className="hidden md:inline-flex">
               <Plus />
@@ -44,6 +47,8 @@ export function StockPage() {
           </>
         }
       />
+
+      <InventorySheet open={inventoryOpen} onClose={() => setInventoryOpen(false)} />
 
       <FiltersBar
         ref={searchRef}

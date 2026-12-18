@@ -28,6 +28,9 @@ export interface ArticleFormValues {
   quantite: string;
   statut: StatutArticle;
   notes: string;
+  reservation_nom: string;
+  reservation_telephone: string;
+  reservation_echeance: string;
   photo: File | null;
   photo_url: string | null;
 }

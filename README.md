@@ -66,6 +66,26 @@ d'article (« + Nouvelle ») ou dans Réglages > Catégories. Chacune a une coul
 (vêtement, pointures, taille unique ou saisie libre). Seul le gérant peut renommer ou supprimer, et une
 catégorie encore utilisée par des articles ne peut pas être supprimée. Renommer met à jour les articles.
 
+## Mise à jour : réservations, inventaire et sauvegardes
+
+Avant de déployer cette version, ouvrez le SQL Editor du projet Supabase existant et exécutez
+`supabase/migrations/20261218_reservations_inventaire_sauvegarde.sql` en entier. La migration ajoute
+les champs de réservation et le journal ; elle ne supprime pas les articles existants. L'application
+mise à jour dépend de ces nouvelles colonnes pour enregistrer les articles.
+
+- **Réservations** : dans Modifier, choisissez « Réservé », puis renseignez si nécessaire le client,
+  son téléphone et une date limite. L'accueil signale les échéances arrivées ou dépassées.
+- **Inventaire** : dans Stock > Inventaire, saisissez la quantité comptée et corrigez chaque écart.
+  Une quantité modifiée entre-temps doit être recomptée avant correction. Zéro est accepté.
+- **Sauvegarde** : dans Réglages, un gérant peut télécharger un fichier contenant les articles,
+  catégories et photos. Ce fichier contient des coordonnées clients : conservez-le en lieu sûr.
+  Faites la sauvegarde quand personne ne modifie le stock. Les comptes, réglages et l'historique ne
+  sont pas inclus. La restauration peut ajouter les articles manquants ou rétablir les valeurs des
+  articles présents dans le fichier après confirmation ; elle ne supprime pas les autres articles et
+  ne modifie pas les catégories existantes.
+- **Historique** : accessible aux gérants dans Réglages, il enregistre les changements d'articles à
+  partir de l'installation de la migration et affiche les 100 opérations les plus récentes.
+
 ## Accueil et WhatsApp
 
 - **Accueil** : encaissé du jour (comparé à hier), objectif du jour avec anneau de progression

@@ -22,7 +22,7 @@ export function useArticleActions() {
         await setStatus(article, statut);
         toast.success(
           article.statut === "Vendu" ? "Vente annulée" : `Statut : ${statut}`,
-          article.statut === "Vendu" ? `${article.nom} est repassé en « ${statut} ».` : article.nom,
+          article.statut === "Vendu" ? `${article.nom} est repassé en « ${statut} ».` : statut === "Réservé" ? "Ouvrez Modifier pour ajouter le client et la date limite." : article.nom,
         );
       } catch (e) {
         toast.error("Impossible de changer le statut", errorMessage(e));
